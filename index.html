@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>附件2 東正鐵工廠股份有限公司 工作場所職業災害調查結果表</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Google Fonts (Noto Sans TC 與 Noto Serif TC 輔助標楷體呈現) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* 公文標準字體設定：優先使用系統內建標楷體 (DFKai-SB / BiauKai)，無則降級至 Noto Serif TC */
+        .font-official {
+            font-family: "DFKai-SB", "BiauKai", "標楷體", "Noto Serif TC", serif;
+        }
+        .font-ui {
+            font-family: "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        /* 表格細黑邊框系統 */
+        .official-table {
+            width: 100%;
+            border-collapse: collapse;
+            border: 1.5px solid #000000;
+            color: #000000;
+        }
+        .official-table th,
+        .official-table td {
+            border: 1px solid #000000;
+            padding: 3.5px 7px;
+            vertical-align: middle;
+            font-size: 14.5px;
+            line-height: 1.38;
+        }
+
+        /* 欄位標題強制不自動換行 */
+        .field-label {
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        /* 表單輸入元件無邊框融合設計 */
+        .form-input {
+            width: 100%;
+            min-width: 0;
+            background-color: transparent;
+            border: none;
+            border-bottom: 1px dashed #9ca3af;
+            padding: 1px 4px;
+            font-family: inherit;
+            font-size: 14.5px;
+            color: #111827;
+            transition: all 0.15s ease;
+        }
+        .form-input:focus {
+            outline: none;
+            background-color: #eff6ff;
+            border-bottom: 1px solid #2563eb;
+        }
+
+        .form-textarea {
+            width: 100%;
+            background-color: transparent;
+            border: 1px dashed #d1d5db;
+            border-radius: 4px;
+            padding: 3px 6px;
+            font-family: inherit;
+            font-size: 14.5px;
+            line-height: 1.42;
+            color: #111827;
+            resize: none;
+            overflow: hidden;
+            transition: all 0.15s ease;
+        }
+        .form-textarea:focus {
+            outline: none;
+            background-color: #eff6ff;
+            border: 1px solid #2563eb;
+        }
+
+        /* 各區塊預設空白高度 (單頁 A4 黃金比例分配) */
+        .ta-compact {
+            min-height: 26px;
+        }
+        .ta-medium {
+            min-height: 60px;
+        }
+        .ta-large {
+            min-height: 74px;
+        }
+
+        /* A4 紙張模擬容器 */
+        .a4-sheet {
+            width: 100%;
+            max-width: 210mm;
+            min-height: 297mm;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 5mm 13mm 10mm 13mm;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        /* 簽核欄手寫/簽名框視覺 */
+        .sign-box {
+            min-height: 36px;
+            display: flex;
+            align-items: center;
+        }
+
+        /* 列印專用樣式 (@media print) */
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 4mm 12mm 9mm 12mm;
+            }
+            body {
+                background: #ffffff !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .a4-sheet {
+                width: 100% !important;
+                max-width: 100% !important;
+                min-height: 282mm !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                box-shadow: none !important;
+            }
+            .form-input {
+                border-bottom: none !important;
+                background: transparent !important;
+                padding: 0 !important;
+            }
+            .form-textarea {
+                border: none !important;
+                background: transparent !important;
+                padding: 1px 0 !important;
+            }
+            /* 無圖片時列印自動隱藏空白網格間距 */
+            .photo-grid:empty {
+                display: none !important;
+                margin: 0 !important;
+            }
+            /* 避免單張照片卡片在列印時被跨頁切斷 */
+            .photo-card {
+                break-inside: avoid;
+                page-break-inside: avoid;
+                border: 1px solid #666666 !important;
+            }
+            tr {
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+            /* 列印時隱藏佔位提示文字 */
+            ::placeholder {
+                color: transparent !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-200 text-slate-800 font-ui pb-12">
+
+    <!-- 頂部操作工具列 (列印時自動隱藏) -->
+    <header class="no-print sticky top-0 z-40 bg-slate-900 text-white shadow-md border-b border-slate-700">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="bg-amber-500 text-slate-950 font-bold px-2.5 py-1 rounded text-sm">
+                    附件 2
+                </div>
+                <div>
+                    <h1 class="text-base sm:text-lg font-bold tracking-wide">工作場所職業災害調查結果表</h1>
+                    <p class="text-xs text-slate-400 flex items-center gap-2">
+                        <span>東正鐵工廠股份有限公司</span>
+                        <span id="saveStatus" class="inline-flex items-center gap-1 text-emerald-400">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400"></span> 已自動儲存草稿
+                        </span>
+                    </p>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+                <button type="button" id="btnFillSample"
+                    class="px-3 py-2 rounded-lg bg-slate-700 hover:bg-slate-600 text-sm font-medium transition flex items-center gap-1.5 cursor-pointer">
+                    <svg class="w-4 h-4 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                    </svg>
+                    填入範例資料
+                </button>
+
+                <button type="button" id="btnClearForm"
+                    class="px-3 py-2 rounded-lg bg-rose-900/70 hover:bg-rose-800 text-rose-100 border border-rose-700/60 text-sm font-medium transition flex items-center gap-1.5 cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                    </svg>
+                    清空表單
+                </button>
+
+                <button type="button" id="btnPrint"
+                    class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold shadow transition flex items-center gap-1.5 cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path>
+                    </svg>
+                    列印 / 另存 PDF
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 自訂通知訊息條 (取代 alert/confirm) -->
+    <div id="toastContainer" class="no-print fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm"></div>
+
+    <!-- 自訂確認對話框 Modal -->
+    <div id="confirmModal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4">
+        <div class="bg-white rounded-xl shadow-2xl max-w-md w-full p-6 border border-slate-200">
+            <h3 id="modalTitle" class="text-lg font-bold text-slate-900 mb-2">確認操作</h3>
+            <p id="modalMessage" class="text-sm text-slate-600 mb-6 leading-relaxed"></p>
+            <div class="flex justify-end gap-2.5">
+                <button type="button" id="modalCancel" class="px-4 py-2 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-100 text-sm font-medium cursor-pointer">
+                    取消
+                </button>
+                <button type="button" id="modalConfirm" class="px-4 py-2 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-sm font-medium cursor-pointer">
+                    確定執行
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- A4 公文表單主體區域 -->
+    <main class="px-2 sm:px-6 pt-5">
+        <form id="accidentForm" class="a4-sheet font-official" autocomplete="off">
+            <div>
+                <!-- 表頭區：附件標示、標題與調查日期 -->
+                <div class="relative mb-2">
+                    <div class="flex items-center justify-between text-sm mb-0.5">
+                        <span class="text-base font-bold tracking-wider field-label">附件2</span>
+                        <div class="flex items-center gap-1 w-48 sm:w-56">
+                            <span class="font-bold field-label">調查日期：</span>
+                            <input type="text" name="survey_date" class="form-input !text-sm text-center" placeholder="   年   月   日">
+                        </div>
+                    </div>
+                    <div class="text-center">
+                        <h2 class="text-2xl sm:text-[24px] font-bold tracking-[0.14em] leading-tight">
+                            東正鐵工廠股份有限公司
+                        </h2>
+                        <h3 class="text-lg sm:text-[20px] font-bold tracking-[0.1em] mt-0.5">
+                            工作場所職業災害調查結果表
+                        </h3>
+                    </div>
+                </div>
+
+                <!-- 主表格開始 -->
+                <table class="official-table">
+                    <colgroup>
+                        <col style="width: 13.5%;">
+                        <col style="width: 19.5%;">
+                        <col style="width: 13.5%;">
+                        <col style="width: 19.5%;">
+                        <col style="width: 15.5%;">
+                        <col style="width: 18.5%;">
+                    </colgroup>
+                    <tbody>
+                        <!-- 一、罹災者基本資料 -->
+                        <tr>
+                            <td colspan="6" class="bg-slate-100/80 font-bold !py-1">
+                                一、罹災者基本資料：
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="font-bold text-center field-label">姓名：</td>
+                            <td>
+                                <input type="text" name="victim_name" class="form-input" placeholder="請輸入姓名">
+                            </td>
+                            <td class="font-bold text-center field-label">出生日期：</td>
+                            <td>
+                                <input type="text" name="victim_dob" class="form-input" placeholder="例：75年05月12日">
+                            </td>
+                            <td class="font-bold text-center field-label">身分證字號：</td>
+                            <td>
+                                <input type="text" name="victim_id" class="form-input" placeholder="身分證/居留證號">
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="font-bold text-center field-label">服務單位：</td>
+                            <td>
+                                <input type="text" name="victim_dept" class="form-input" placeholder="例：加工課">
+                            </td>
+                            <td class="font-bold text-center field-label">到職日期：</td>
+                            <td>
+                                <input type="text" name="victim_hire_date" class="form-input" placeholder="例：112年03月01日">
+                            </td>
+                            <td class="font-bold text-center field-label">聯絡電話：</td>
+                            <td>
+                                <input type="text" name="victim_phone" class="form-input" placeholder="手機或市話">
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="font-bold text-center field-label">受傷程度：</td>
+                            <td colspan="5">
+                                <input type="text" name="injury_severity" class="form-input" placeholder="例：輕傷 / 住院治療 / 左手食指第一指節壓挫傷">
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="font-bold text-center field-label">地(住)址：</td>
+                            <td colspan="5">
+                                <input type="text" name="victim_address" class="form-input" placeholder="請輸入完整戶籍或居住地址">
+                            </td>
+                        </tr>
+
+                        <!-- 二、東正鐵工廠股份有限公司基本資料 -->
+                        <tr>
+                            <td colspan="6" class="bg-slate-100/80 font-bold !py-1">
+                                二、東正鐵工廠股份有限公司基本資料
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="font-bold text-center field-label">勞工人數：</td>
+                            <td colspan="2">
+                                <input type="text" name="company_workers" class="form-input" placeholder="例：45 人">
+                            </td>
+                            <td class="font-bold text-center field-label">行業別：</td>
+                            <td colspan="2">
+                                <input type="text" name="company_industry" class="form-input" value="機械五金類">
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="font-bold text-center field-label">代表人姓名：</td>
+                            <td colspan="2">
+                                <input type="text" name="company_rep" class="form-input" placeholder="請輸入負責人/代表人姓名">
+                            </td>
+                            <td class="font-bold text-center field-label">聯絡電話：</td>
+                            <td colspan="2">
+                                <input type="text" name="company_phone" class="form-input" value="04-22612135">
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="font-bold text-center field-label">地址：</td>
+                            <td colspan="5">
+                                <input type="text" name="company_address" class="form-input" value="台中市南區大慶街二段16號">
+                            </td>
+                        </tr>
+
+                        <!-- 三、承攬關係(含承攬關係圖) -->
+                        <tr>
+                            <td colspan="6">
+                                <div class="font-bold">三、承攬關係(含承攬關係圖)：</div>
+                                <div class="text-xs text-slate-600 mb-1 leading-snug">
+                                    ※ 承攬關係應詳述承攬範圍、金額、期間，罹災勞工僱用情形，其指揮、監督、管理及工作之統籌規劃權責之劃分等以明責任，再以承攬關係圖說明。
+                                </div>
+                                <textarea name="contract_relation" class="form-textarea auto-expand ta-compact" rows="1">本廠員工(外籍)</textarea>
+                                
+                                <!-- 承攬關係圖上傳與預覽區 -->
+                                <div class="no-print flex items-center gap-2 mt-1">
+                                    <label class="inline-flex items-center gap-1 px-2.5 py-1 bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 rounded text-xs font-ui font-medium cursor-pointer transition">
+                                        <svg class="w-3.5 h-3.5 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                                        </svg>
+                                        上傳承攬關係圖
+                                        <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(event, 'contract_diagram', false)">
+                                    </label>
+                                    <span class="text-xs text-slate-400 font-ui">支援 JPG、PNG 格式（無承攬關係可免附圖）</span>
+                                </div>
+                                <div id="preview_contract_diagram" class="photo-grid grid grid-cols-1 sm:grid-cols-2 gap-2.5 empty:hidden mt-1.5"></div>
+                            </td>
+                        </tr>
+
+                        <!-- 四、事故發生經過情形 -->
+                        <tr>
+                            <td colspan="6">
+                                <div class="font-bold mb-0.5">四、事故發生經過情形：</div>
+                                <textarea name="incident_description" class="form-textarea auto-expand ta-medium" rows="3" placeholder="請依人、事、時、地、物及作業流程詳細敘述事故發生經過情形..."></textarea>
+                            </td>
+                        </tr>
+
+                        <!-- 五、事故發生原因(含顯示災害現場照片及肇災原因分析) -->
+                        <tr>
+                            <td colspan="6">
+                                <div class="font-bold mb-0.5">五、事故發生原因(含顯示災害現場照片及肇災原因分析)：</div>
+                                <textarea name="incident_cause" class="form-textarea auto-expand ta-large" rows="3" placeholder="請分析直接原因、間接原因及基本原因（如設備防護不足、未依標準作業程序操作等）..."></textarea>
+                                
+                                <!-- 災害現場照片上傳與多圖說區 -->
+                                <div class="no-print flex items-center gap-2 mt-1">
+                                    <label class="inline-flex items-center gap-1 px-2.5 py-1 bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-300 rounded text-xs font-ui font-medium cursor-pointer transition">
+                                        <svg class="w-3.5 h-3.5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path>
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                        </svg>
+                                        新增災害現場照片（可多選）
+                                        <input type="file" accept="image/*" multiple class="hidden" onchange="handleImageUpload(event, 'scene_photos', true)">
+                                    </label>
+                                    <span class="text-xs text-slate-400 font-ui">可一次選取多張照片，並於下方輸入照片說明</span>
+                                </div>
+                                <div id="preview_scene_photos" class="photo-grid grid grid-cols-1 sm:grid-cols-2 gap-2.5 empty:hidden mt-1.5"></div>
+                            </td>
+                        </tr>
+
+                        <!-- 六、改善對策(含改善照片或改善圖說) -->
+                        <tr>
+                            <td colspan="6">
+                                <div class="font-bold mb-0.5">六、改善對策(含改善照片或改善圖說)：</div>
+                                <textarea name="corrective_measures" class="form-textarea auto-expand ta-large" rows="3" placeholder="請條列具體工程改善、管理制度修訂及教育訓練等預防再發對策..."></textarea>
+                                
+                                <!-- 改善照片或圖說上傳與多圖說區 -->
+                                <div class="no-print flex items-center gap-2 mt-1">
+                                    <label class="inline-flex items-center gap-1 px-2.5 py-1 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 rounded text-xs font-ui font-medium cursor-pointer transition">
+                                        <svg class="w-3.5 h-3.5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                        </svg>
+                                        新增改善照片 / 圖說（可多選）
+                                        <input type="file" accept="image/*" multiple class="hidden" onchange="handleImageUpload(event, 'improvement_photos', true)">
+                                    </label>
+                                    <span class="text-xs text-slate-400 font-ui">可一次選取多張照片，並於下方輸入改善說明</span>
+                                </div>
+                                <div id="preview_improvement_photos" class="photo-grid grid grid-cols-1 sm:grid-cols-2 gap-2.5 empty:hidden mt-1.5"></div>
+                            </td>
+                        </tr>
+
+                        <!-- 七、撫恤情形 -->
+                        <tr>
+                            <td colspan="6">
+                                <div class="font-bold mb-0.5">七、撫恤情形：</div>
+                                <textarea name="compensation_status" class="form-textarea auto-expand ta-compact" rows="1">依勞保傷病給付</textarea>
+                            </td>
+                        </tr>
+
+                        <!-- 簽核欄 (並排四欄：會同勞工代表在最左側) -->
+                        <tr>
+                            <td colspan="6" class="!p-0">
+                                <div class="grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-black">
+                                    <div class="px-2 py-1.5">
+                                        <div class="font-bold text-sm mb-0.5 field-label">會同勞工代表：</div>
+                                        <div class="sign-box">
+                                            <input type="text" name="sign_worker_rep" class="form-input text-center" placeholder="簽名 / 蓋章">
+                                        </div>
+                                    </div>
+                                    <div class="px-2 py-1.5">
+                                        <div class="font-bold text-sm mb-0.5 field-label">現場負責人：</div>
+                                        <div class="sign-box">
+                                            <input type="text" name="sign_site_manager" class="form-input text-center" placeholder="簽名 / 蓋章">
+                                        </div>
+                                    </div>
+                                    <div class="px-2 py-1.5">
+                                        <div class="font-bold text-sm mb-0.5 field-label">安衛主管：</div>
+                                        <div class="sign-box">
+                                            <input type="text" name="sign_safety_manager" class="form-input text-center" placeholder="簽名 / 蓋章">
+                                        </div>
+                                    </div>
+                                    <div class="px-2 py-1.5">
+                                        <div class="font-bold text-sm mb-0.5 field-label">填表人：</div>
+                                        <div class="sign-box">
+                                            <input type="text" name="sign_preparer" class="form-input text-center" placeholder="簽名 / 蓋章">
+                                        </div>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- 表格下方備註 -->
+            <div class="mt-2 text-xs sm:text-[13.5px] leading-snug flex items-start">
+                <span class="font-bold shrink-0 mr-1">註：</span>
+                <div>
+                    <div>1、調查日期應於事故發生後之翌日(3天內)，重點在於事故原因分析及改善措施。</div>
+                    <div>2、表格可依內容延伸使用。</div>
+                </div>
+            </div>
+
+        </form>
+    </main>
+
+    <script>
+        /**
+         * 全域狀態與常數設定
+         */
+        const STORAGE_KEY = 'dongzheng_occupational_accident_v1';
+        
+        // 儲存各區塊上傳的圖片陣列: { id, dataUrl, caption }
+        let imageStore = {
+            contract_diagram: [],
+            scene_photos: [],
+            improvement_photos: []
+        };
+
+        // 預設值定義
+        const DEFAULT_VALUES = {
+            company_industry: '機械五金類',
+            company_phone: '04-22612135',
+            company_address: '台中市南區大慶街二段16號',
+            contract_relation: '本廠員工(外籍)',
+            compensation_status: '依勞保傷病給付'
+        };
+
+        /**
+         * 顯示非侵入式提示訊息 (Toast)
+         */
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            
+            const colors = {
+                info: 'bg-slate-800 text-white border-slate-700',
+                success: 'bg-emerald-700 text-white border-emerald-600',
+                warning: 'bg-amber-600 text-white border-amber-500'
+            };
+
+            toast.className = `${colors[type] || colors.info} border px-4 py-2.5 rounded-lg shadow-lg text-sm font-medium transition-all duration-300 opacity-0 translate-y-2`;
+            toast.textContent = message;
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('opacity-0', 'translate-y-2');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        /**
+         * 自訂確認視窗 (取代 window.confirm)
+         */
+        function showConfirmModal(title, message, onConfirm) {
+            const modal = document.getElementById('confirmModal');
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalMessage').textContent = message;
+            
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+
+            const btnCancel = document.getElementById('modalCancel');
+            const btnConfirm = document.getElementById('modalConfirm');
+
+            const cleanup = () => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                btnCancel.onclick = null;
+                btnConfirm.onclick = null;
+            };
+
+            btnCancel.onclick = cleanup;
+            btnConfirm.onclick = () => {
+                cleanup();
+                onConfirm();
+            };
+        }
+
+        /**
+         * 自動調整 Textarea 高度以符合內容
+         */
+        function autoResizeTextarea(el) {
+            el.style.height = 'auto';
+            el.style.height = (el.scrollHeight + 2) + 'px';
+        }
+
+        function resizeAllTextareas() {
+            document.querySelectorAll('textarea.auto-expand').forEach(autoResizeTextarea);
+        }
+
+        /**
+         * 圖片壓縮與轉 Base64 處理 (避免 localStorage 容量爆滿)
+         */
+        function compressImage(file, maxWidth = 1000, quality = 0.8) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        const canvas = document.createElement('canvas');
+                        let width = img.width;
+                        let height = img.height;
+
+                        if (width > maxWidth) {
+                            height = Math.round((height * maxWidth) / width);
+                            width = maxWidth;
+                        }
+
+                        canvas.width = width;
+                        canvas.height = height;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, width, height);
+                        resolve(canvas.toDataURL('image/jpeg', quality));
+                    };
+                    img.onerror = reject;
+                    img.src = e.target.result;
+                };
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+
+        /**
+         * 處理圖片上傳事件
+         */
+        async function handleImageUpload(event, category, allowMultiple) {
+            const files = Array.from(event.target.files || []);
+            if (files.length === 0) return;
+
+            try {
+                if (!allowMultiple) {
+                    imageStore[category] = [];
+                }
+
+                for (const file of files) {
+                    if (!file.type.startsWith('image/')) continue;
+                    const compressedDataUrl = await compressImage(file);
+                    imageStore[category].push({
+                        id: 'img_' + Date.now() + '_' + Math.random().toString(36).substring(2, 7),
+                        dataUrl: compressedDataUrl,
+                        caption: ''
+                    });
+                }
+
+                renderImageCategory(category);
+                saveDraft();
+                showToast(`已成功載入 ${files.length} 張圖片`, 'success');
+            } catch (err) {
+                console.error('圖片處理失敗:', err);
+                showToast('圖片載入發生錯誤，請確認檔案格式', 'warning');
+            } finally {
+                // 清空 input 以便重複選取相同檔案
+                event.target.value = '';
+            }
+        }
+
+        /**
+         * 渲染指定分類的圖片預覽卡片
+         */
+        function renderImageCategory(category) {
+            const container = document.getElementById(`preview_${category}`);
+            if (!container) return;
+
+            container.innerHTML = '';
+            const list = imageStore[category] || [];
+
+            list.forEach((item, index) => {
+                const card = document.createElement('div');
+                card.className = 'photo-card relative border border-slate-300 rounded p-2 bg-slate-50/50 flex flex-col justify-between';
+
+                // 刪除按鈕 (列印時隱藏)
+                const delBtn = document.createElement('button');
+                delBtn.type = 'button';
+                delBtn.className = 'no-print absolute top-2 right-2 bg-rose-600/90 hover:bg-rose-700 text-white rounded-full w-6 h-6 flex items-center justify-center text-xs shadow cursor-pointer transition';
+                delBtn.title = '移除此圖片';
+                delBtn.innerHTML = '✕';
+                delBtn.onclick = () => {
+                    imageStore[category] = imageStore[category].filter(img => img.id !== item.id);
+                    renderImageCategory(category);
+                    saveDraft();
+                };
+
+                // 圖片容器
+                const imgWrapper = document.createElement('div');
+                imgWrapper.className = 'w-full h-44 flex items-center justify-center bg-white border border-slate-200 overflow-hidden mb-1.5';
+                const imgEl = document.createElement('img');
+                imgEl.src = item.dataUrl;
+                imgEl.alt = item.caption || `照片 ${index + 1}`;
+                imgEl.className = 'max-h-full max-w-full object-contain';
+                imgWrapper.appendChild(imgEl);
+
+                // 圖說輸入框
+                const captionBox = document.createElement('div');
+                captionBox.className = 'flex items-center gap-1 text-xs';
+                
+                const labelSpan = document.createElement('span');
+                labelSpan.className = 'font-bold shrink-0';
+                labelSpan.textContent = category === 'contract_diagram' ? '圖說：' : `圖${index + 1}：`;
+
+                const captionInput = document.createElement('input');
+                captionInput.type = 'text';
+                captionInput.className = 'form-input !text-xs';
+                captionInput.placeholder = '請輸入照片/圖表說明...';
+                captionInput.value = item.caption || '';
+                captionInput.oninput = (e) => {
+                    item.caption = e.target.value;
+                    saveDraft();
+                };
+
+                captionBox.appendChild(labelSpan);
+                captionBox.appendChild(captionInput);
+
+                card.appendChild(delBtn);
+                card.appendChild(imgWrapper);
+                card.appendChild(captionBox);
+                container.appendChild(card);
+            });
+        }
+
+        function renderAllImages() {
+            Object.keys(imageStore).forEach(renderImageCategory);
+        }
+
+        /**
+         * 自動儲存草稿至 localStorage
+         */
+        let saveTimer = null;
+        function saveDraft() {
+            const statusEl = document.getElementById('saveStatus');
+            if (statusEl) {
+                statusEl.innerHTML = '<span class="w-2 h-2 rounded-full bg-amber-400"></span> 儲存中...';
+            }
+
+            clearTimeout(saveTimer);
+            saveTimer = setTimeout(() => {
+                try {
+                    const form = document.getElementById('accidentForm');
+                    const formData = {};
+                    const inputs = form.querySelectorAll('input[name], textarea[name]');
+                    inputs.forEach(input => {
+                        formData[input.name] = input.value;
+                    });
+
+                    const payload = {
+                        fields: formData,
+                        images: imageStore,
+                        updatedAt: new Date().toISOString()
+                    };
+
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+                    
+                    if (statusEl) {
+                        statusEl.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-400"></span> 已自動儲存草稿';
+                    }
+                } catch (e) {
+                    console.warn('localStorage 儲存空間可能已滿:', e);
+                    if (statusEl) {
+                        statusEl.innerHTML = '<span class="w-2 h-2 rounded-full bg-rose-400"></span> 照片過大，草稿未完全儲存';
+                    }
+                }
+            }, 300);
+        }
+
+        /**
+         * 從 localStorage 載入草稿
+         */
+        function loadDraft() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return;
+
+                const parsed = JSON.parse(raw);
+                if (parsed.fields) {
+                    const form = document.getElementById('accidentForm');
+                    Object.entries(parsed.fields).forEach(([key, val]) => {
+                        const el = form.querySelector(`[name="${key}"]`);
+                        if (el) el.value = val;
+                    });
+                }
+
+                if (parsed.images) {
+                    imageStore = {
+                        contract_diagram: parsed.images.contract_diagram || [],
+                        scene_photos: parsed.images.scene_photos || [],
+                        improvement_photos: parsed.images.improvement_photos || []
+                    };
+                    renderAllImages();
+                }
+
+                resizeAllTextareas();
+            } catch (e) {
+                console.error('載入草稿失敗:', e);
+            }
+        }
+
+        /**
+         * 產生示範用 SVG 圖表並轉為 DataURL (用於填入範例資料)
+         */
+        function createSampleSvgDataUrl(title, subtitle, bgColor, borderColor) {
+            const svg = `
+                <svg xmlns="http://www.w3.org/2000/svg" width="600" height="320" viewBox="0 0 600 320">
+                    <rect width="600" height="320" fill="${bgColor}" stroke="${borderColor}" stroke-width="4"/>
+                    <rect x="40" y="40" width="520" height="240" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-dasharray="6,4" stroke-width="2"/>
+                    <text x="300" y="145" font-family="sans-serif" font-size="24" font-weight="bold" fill="#1e293b" text-anchor="middle">${title}</text>
+                    <text x="300" y="185" font-family="sans-serif" font-size="16" fill="#475569" text-anchor="middle">${subtitle}</text>
+                </svg>
+            `;
+            return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg.trim());
+        }
+
+        /**
+         * 填入範例資料
+         */
+        function fillSampleData() {
+            const sampleFields = {
+                survey_date: '民國 115 年 11 月 26 日',
+                victim_name: '阮文雄',
+                victim_id: 'AC12345678',
+                victim_dob: '民國 81 年 08 月 20 日',
+                victim_phone: '0912-345-678',
+                victim_dept: '機械加工課',
+                victim_hire_date: '民國 113 年 02 月 15 日',
+                victim_address: '台中市南區大慶街二段18號宿舍',
+                injury_severity: '左手食指第一指節壓挫傷（門診治療休養中）',
+                company_workers: '48 人',
+                company_rep: '陳東正',
+                company_industry: '機械五金類',
+                company_phone: '04-22612135',
+                company_address: '台中市南區大慶街二段16號',
+                contract_relation: '本廠員工(外籍) — 係由本公司直接僱用並投保勞健保，作業期間由加工課長直接指揮、監督及管理，無涉外部承攬關係。',
+                incident_description: '115年11月25日上午10時15分許，罹災者阮文雄於加工課操作立式鑽床進行五金零件鑽孔作業時，因戴棉紗手套操作旋轉刀具，手套不慎遭旋轉中之鑽頭捲入，導致左手食指第一指節遭夾捲壓挫傷。現場領班發現後立即按下緊急停止按鈕，並由廠護進行初步止血包紮後送往中山醫學大學附設醫院急診治療。',
+                incident_cause: '1. 直接原因：旋轉中之鑽頭未設置有效之安全護罩，且勞工佩戴棉紗手套從事鑽孔作業，致手套遭捲入受傷。\n2. 間接原因：現場作業標準書（SOP）未明確嚴禁操作旋轉機械佩戴手套，且安全巡檢未確實糾正。\n3. 基本原因：針對外籍新進員工之機械安全危害辨識及雙語安全教育訓練仍待加強。',
+                corrective_measures: '1. 工程改善：立即於廠內所有立式鑽床加裝透明壓克力連動式安全防護罩。\n2. 管理改善：修訂《鑽床安全作業標準書》，明訂嚴禁佩戴棉紗手套操作旋轉機械，並張貼中越雙語警告標示。\n3. 教育訓練：於115年11月26日召集全體加工課員工辦理機械捲夾危害預防再教育訓練。',
+                compensation_status: '依勞保傷病給付（已協助申請勞工職業災害保險傷病給付，公傷假期間工資照給並全額負擔醫療自付額）',
+                sign_site_manager: '林志明',
+                sign_safety_manager: '張國華',
+                sign_preparer: '王淑芬',
+                sign_worker_rep: '李建宏'
+            };
+
+            const form = document.getElementById('accidentForm');
+            Object.entries(sampleFields).forEach(([key, val]) => {
+                const el = form.querySelector(`[name="${key}"]`);
+                if (el) el.value = val;
+            });
+
+            // 填入範例示意圖
+            imageStore.contract_diagram = [];
+            imageStore.scene_photos = [
+                {
+                    id: 'sample_scene_1',
+                    dataUrl: createSampleSvgDataUrl('災害現場照片示意圖', '立式鑽床作業區域及原未加裝護罩位置', '#fef2f2', '#ef4444'),
+                    caption: '發生災害之立式鑽床作業機台及夾捲點位置'
+                }
+            ];
+            imageStore.improvement_photos = [
+                {
+                    id: 'sample_imp_1',
+                    dataUrl: createSampleSvgDataUrl('改善完成照片示意圖', '已加裝透明安全護罩及雙語警告標示', '#ecfdf5', '#10b981'),
+                    caption: '改善後：加裝壓克力防護罩並張貼嚴禁戴手套標示'
+                }
+            ];
+
+            renderAllImages();
+            resizeAllTextareas();
+            saveDraft();
+            showToast('已填入完整範例資料', 'success');
+        }
+
+        /**
+         * 清空表單並恢復預設欄位值
+         */
+        function clearFormToDefault() {
+            const form = document.getElementById('accidentForm');
+            form.reset();
+
+            // 還原預設值
+            Object.entries(DEFAULT_VALUES).forEach(([key, val]) => {
+                const el = form.querySelector(`[name="${key}"]`);
+                if (el) el.value = val;
+            });
+
+            imageStore = {
+                contract_diagram: [],
+                scene_photos: [],
+                improvement_photos: []
+            };
+
+            localStorage.removeItem(STORAGE_KEY);
+            renderAllImages();
+            resizeAllTextareas();
+            showToast('表單已清空並還原預設值', 'info');
+        }
+
+        /**
+         * 初始化事件綁定
+         */
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. 載入先前儲存的草稿
+            loadDraft();
+
+            // 2. 監聽所有輸入框變動並自動儲存
+            const form = document.getElementById('accidentForm');
+            form.addEventListener('input', (e) => {
+                if (e.target.matches('textarea.auto-expand')) {
+                    autoResizeTextarea(e.target);
+                }
+                saveDraft();
+            });
+
+            // 3. 初始化 Textarea 高度
+            resizeAllTextareas();
+
+            // 4. 綁定工具列按鈕
+            document.getElementById('btnPrint').addEventListener('click', () => {
+                resizeAllTextareas();
+                window.print();
+            });
+
+            document.getElementById('btnFillSample').addEventListener('click', () => {
+                showConfirmModal(
+                    '填入範例資料',
+                    '此操作將會覆蓋目前表單中已填寫的內容，確定要填入範例資料嗎？',
+                    fillSampleData
+                );
+            });
+
+            document.getElementById('btnClearForm').addEventListener('click', () => {
+                showConfirmModal(
+                    '清空表單確認',
+                    '確定要清除所有已填寫的欄位與上傳的照片嗎？清除後將恢復為空白預設表單。',
+                    clearFormToDefault
+                );
+            });
+        });
+    </script>
+</body>
+</html>
